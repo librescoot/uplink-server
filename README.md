@@ -1,6 +1,6 @@
-# Uplink Server
+# Librescoot Uplink Server
 
-Cloud-side server for the librescoot uplink system. Handles bidirectional communication with scooters, stores their telemetry history, and provides a web UI and REST API for monitoring and control.
+Cloud-side server for the Librescoot uplink system. Handles bidirectional communication with scooters, stores their telemetry history, and provides a web UI and REST API for monitoring and control.
 
 Part of the [Librescoot](https://librescoot.org/) open-source platform.
 
