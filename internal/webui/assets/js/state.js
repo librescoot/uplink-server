@@ -12,7 +12,7 @@ const STATE_GROUPS = [
   { label: "Powertrain", keys: ["engine-ecu", "power-manager", "power-manager:busy-services", "power-mux"] },
   { label: "Connectivity", keys: ["internet", "modem", "ble", "remote-access"] },
   { label: "Trip", keys: ["trip", "trip:counter"] },
-  { label: "System", keys: ["system", "dashboard", "keycard", "ota", "usb", "alarm", "meta"] },
+  { label: "System", keys: ["system", "dashboard", "keycard", "ota", "usb", "settings", "alarm", "meta"] },
 ];
 
 const NAMED = new Set(STATE_GROUPS.flatMap((g) => g.keys));
