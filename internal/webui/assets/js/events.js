@@ -11,7 +11,7 @@ export function formatEventData(name, data) {
     case "cb_battery_critical":
       return `🪫 CB battery critical (${data.charge ?? "?"}%)`;
     case "power_state_change":
-      return `⚡ Power state → ${data.state ?? "?"}`;
+      return `⚡ Power state → ${data.to ?? data.state ?? "?"}`;
     case "connectivity_lost":
       return "📡 Connectivity lost";
     case "connectivity_regained":
@@ -30,6 +30,10 @@ export function formatEventData(name, data) {
       return `🔁 NRF reset (${data.reason ?? "?"})`;
     case "ota_status_change":
       return `📦 OTA → ${data.status ?? "?"}`;
+    case "ota_error":
+      return `📦 OTA error (${data.component ?? "?"}): ${data.message || data.code || "unknown"}`;
+    case "usb_mode_change":
+      return `🔌 USB mode ${data.from ?? "?"} → ${data.to ?? "?"}`;
     case "alarm_triggered":
       return "🚨 Alarm triggered";
     case "alarm_cleared":

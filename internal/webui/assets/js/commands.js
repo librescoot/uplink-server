@@ -55,6 +55,23 @@ const GROUPS = [
     ],
   },
   {
+    label: "Trip",
+    commands: [
+      {
+        label: "Reset Trip Counter",
+        cmd: "trip_reset",
+        variant: "danger",
+        confirm: "Reset the trip counters?",
+      },
+    ],
+  },
+  {
+    label: "Updates",
+    commands: [
+      { label: "Check for Updates", cmd: "update_check" },
+    ],
+  },
+  {
     label: "Diagnostics",
     commands: [
       { label: "Get State", cmd: "get_state" },

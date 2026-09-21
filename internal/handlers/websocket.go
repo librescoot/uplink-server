@@ -516,12 +516,15 @@ func parseTimestamp(ts string) time.Time {
 }
 
 // neverQueue lists commands that must never be deferred to an offline scooter,
-// because delivering them late could be unsafe or surprising (physical
-// actuation and security-sensitive actions).
+// because delivering them late could be unsafe, surprising (physical
+// actuation and security-sensitive actions), or silently pointless
+// (time-bounded requests such as trip_reset, whose trip-service deadline
+// would already have passed).
 var neverQueue = map[string]bool{
 	"unlock":       true,
 	"open_seatbox": true,
 	"force_lock":   true,
+	"trip_reset":   true,
 }
 
 // IsQueueable reports whether a command may be queued for later delivery.

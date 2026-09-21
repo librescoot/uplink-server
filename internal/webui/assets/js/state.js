@@ -9,9 +9,10 @@ const STATE_GROUPS = [
   { label: "Vehicle", keys: ["vehicle"] },
   { label: "Batteries", keys: ["battery:0", "battery:1", "aux-battery", "cb-battery"] },
   { label: "Location", keys: ["gps", "navigation"] },
-  { label: "Powertrain", keys: ["engine-ecu", "power-manager", "power-mux"] },
-  { label: "Connectivity", keys: ["internet", "modem", "ble"] },
-  { label: "System", keys: ["system", "dashboard", "keycard", "ota", "alarm", "meta"] },
+  { label: "Powertrain", keys: ["engine-ecu", "power-manager", "power-manager:busy-services", "power-mux"] },
+  { label: "Connectivity", keys: ["internet", "modem", "ble", "remote-access"] },
+  { label: "Trip", keys: ["trip", "trip:counter"] },
+  { label: "System", keys: ["system", "dashboard", "keycard", "ota", "usb", "alarm", "meta"] },
 ];
 
 const NAMED = new Set(STATE_GROUPS.flatMap((g) => g.keys));

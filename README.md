@@ -130,8 +130,8 @@ curl -X POST http://localhost:8080/api/login \
 A modern, self-contained interface embedded in the binary (`enable_web_ui: true`).
 
 - Live scooter status and state updates over `/ws/web`
-- **Grouped, collapsible state** panels (Vehicle, Batteries, Location, Powertrain, Connectivity, System) instead of a flat table
-- **Grouped command buttons** (Access, Lights, Alarm, Power, Diagnostics) with response feedback
+- **Grouped, collapsible state** panels (Vehicle, Batteries, Location, Powertrain, Connectivity, Trip, System) instead of a flat table
+- **Grouped command buttons** (Access, Lights, Alarm, Power, Trip, Updates, Diagnostics) with response feedback
 - **Manage Scooters** dialog — add (with a one-time client config to copy) and remove scooters
 - **History** dialog — per-scooter charts (speed, battery charge) over selectable ranges
 - Username/password **login** or API-key entry
@@ -188,7 +188,7 @@ Responses:
 - `201 { "request_id": "…", "status": "sent" }` — delivered to an online scooter
 - `202 { "request_id": "…", "status": "queued" }` — scooter offline, queued for reconnect
 - `404` — scooter not connected (and `queue` not requested)
-- `409` — command may not be queued offline (safety: e.g. `unlock`, `open_seatbox`)
+- `409` — command may not be queued offline (safety or timing: e.g. `unlock`, `open_seatbox`, `trip_reset`)
 
 The `request_id` (`YYYYMMDD-HHMMSS.microseconds`) tracks the command.
 
@@ -224,8 +224,8 @@ The server uses an embedded **SQLite** database (`data/uplink.db`, pure-Go
 - **events** — event log, durable across restarts.
 - **commands** — command history that doubles as a **durable, per-scooter queue**:
   offline-queued commands survive restarts, are replayed on reconnect, honor a
-  per-command TTL, and never queue physical-actuation commands
-  (`unlock`, `open_seatbox`, `force_lock`).
+  per-command TTL, and never queue unsafe or time-sensitive commands
+  (`unlock`, `open_seatbox`, `force_lock`, `trip_reset`).
 
 The latest state per scooter is also mirrored to `state.json` for the live dashboard.
 
