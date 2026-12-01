@@ -15,6 +15,16 @@ import (
 	"github.com/librescoot/uplink-server/internal/store"
 )
 
+const (
+	// authTimeout bounds how long an unauthenticated socket may stay open.
+	authTimeout = 15 * time.Second
+	// preAuthReadLimit caps frames before a client has authenticated.
+	preAuthReadLimit = 64 << 10
+	// scooterReadLimit caps authenticated scooter frames. A telemetry_batch
+	// carries the client's whole offline buffer in one frame.
+	scooterReadLimit = 16 << 20
+)
+
 var upgrader = websocket.Upgrader{
 	CheckOrigin: func(r *http.Request) bool {
 		return true
@@ -66,7 +76,9 @@ func (h *WebSocketHandler) HandleConnection(w http.ResponseWriter, r *http.Reque
 	clientAddr := r.RemoteAddr
 	log.Printf("[WS] New connection from %s", clientAddr)
 
-	// Wait for authentication message
+	conn.SetReadLimit(preAuthReadLimit)
+	conn.SetReadDeadline(time.Now().Add(authTimeout))
+
 	_, message, err := conn.ReadMessage()
 	if err != nil {
 		log.Printf("[WS] Failed to read auth message from %s: %v", clientAddr, err)
@@ -99,7 +111,10 @@ func (h *WebSocketHandler) HandleConnection(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	// Create connection object
+	// Authenticated sockets are long-lived; server.idle_timeout handles dead peers.
+	conn.SetReadDeadline(time.Time{})
+	conn.SetReadLimit(scooterReadLimit)
+
 	connection := models.NewConnection(authMsg.Identifier, conn)
 	connection.Version = authMsg.Version
 	connection.Authenticated = true

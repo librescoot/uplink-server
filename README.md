@@ -292,7 +292,8 @@ the server can prune fields that a merge alone cannot remove:
 To connect a scooter:
 
 1. Open a WebSocket to `ws://server:8080/ws`
-2. Send an `auth` message with identifier + token; wait for `status: "success"`
+2. Send an `auth` message with identifier + token within 15 seconds; wait for `status: "success"`.
+   Frames are capped at 64 KiB before authentication and 16 MiB after
 3. Send an initial `state` snapshot, then `change`/`telemetry_delta` updates and `event` messages
 4. Handle incoming `command` and `config_update` messages; reply with `command_response`
 5. Respond to keepalives; enable per-message-deflate compression for bandwidth savings
