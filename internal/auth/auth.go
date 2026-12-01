@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"crypto/subtle"
 	"fmt"
 	"sync"
 
@@ -33,7 +34,7 @@ func (a *Authenticator) Authenticate(identifier, token string) error {
 		return fmt.Errorf("unknown identifier: %s", identifier)
 	}
 
-	if token != scooterConfig.Token {
+	if subtle.ConstantTimeCompare([]byte(token), []byte(scooterConfig.Token)) != 1 {
 		return fmt.Errorf("invalid token for identifier: %s", identifier)
 	}
 
