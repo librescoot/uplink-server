@@ -142,7 +142,15 @@ func main() {
 	}
 	log.Printf("Configured scooters: %d", len(config.Auth.Tokens))
 
-	server := &http.Server{Addr: wsAddr}
+	// gorilla/websocket clears these deadlines on upgrade, so they bound only
+	// plain HTTP requests and the handshake, not long-lived sockets.
+	server := &http.Server{
+		Addr:              wsAddr,
+		ReadHeaderTimeout: 10 * time.Second,
+		ReadTimeout:       30 * time.Second,
+		WriteTimeout:      2 * time.Minute,
+		IdleTimeout:       2 * time.Minute,
+	}
 
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, os.Interrupt, syscall.SIGTERM)
