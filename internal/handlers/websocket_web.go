@@ -99,26 +99,37 @@ type ScooterInfo struct {
 	CommandsSent      int64  `json:"commands_sent,omitempty"`
 }
 
+// webAuthMessage is the first frame a browser sends on /ws/web. Browsers cannot
+// set headers on a WebSocket, and a query-string credential would end up in
+// access logs and browser history.
+type webAuthMessage struct {
+	Type  string `json:"type"`
+	Token string `json:"token"`
+}
+
 // HandleWebConnection handles WebSocket connections from web UI
 func (h *WebUIHandler) HandleWebConnection(w http.ResponseWriter, r *http.Request) {
-	// Authenticate via API key (from header or query param)
-	apiKey := r.Header.Get("X-API-Key")
-	if apiKey == "" {
-		apiKey = r.URL.Query().Get("api_key")
-	}
-
-	if !h.validCredential(apiKey) {
+	headerKey := r.Header.Get("X-API-Key")
+	if headerKey != "" && !h.validCredential(headerKey) {
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
-	// Upgrade to WebSocket
 	conn, err := webUpgrader.Upgrade(w, r, nil)
 	if err != nil {
 		log.Printf("[WebUI] WebSocket upgrade failed: %v", err)
 		return
 	}
 	defer conn.Close()
+
+	conn.SetReadLimit(preAuthReadLimit)
+	if headerKey == "" && !h.authenticateFirstMessage(conn) {
+		log.Printf("[WebUI] Authentication failed from %s", r.RemoteAddr)
+		conn.WriteControl(websocket.CloseMessage,
+			websocket.FormatCloseMessage(websocket.ClosePolicyViolation, "unauthorized"),
+			time.Now().Add(time.Second))
+		return
+	}
 
 	log.Printf("[WebUI] Client connected from %s", r.RemoteAddr)
 
@@ -158,6 +169,21 @@ func (h *WebUIHandler) HandleWebConnection(w http.ResponseWriter, r *http.Reques
 			return
 		}
 	}
+}
+
+// authenticateFirstMessage reads the auth frame within authTimeout and clears
+// the deadline again on success.
+func (h *WebUIHandler) authenticateFirstMessage(conn *websocket.Conn) bool {
+	conn.SetReadDeadline(time.Now().Add(authTimeout))
+	var msg webAuthMessage
+	if err := conn.ReadJSON(&msg); err != nil {
+		return false
+	}
+	if msg.Type != "auth" || !h.validCredential(msg.Token) {
+		return false
+	}
+	conn.SetReadDeadline(time.Time{})
+	return true
 }
 
 // sendScooterList sends the list of all scooters (connected and disconnected with state)

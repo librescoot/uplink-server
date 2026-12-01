@@ -12,10 +12,11 @@ export function connectWebSocket() {
   const key = getApiKey();
   if (!key) return;
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
-  ws = new WebSocket(`${proto}//${location.host}/ws/web?api_key=${encodeURIComponent(key)}`);
+  ws = new WebSocket(`${proto}//${location.host}/ws/web`);
 
   ws.onopen = () => {
     reconnectDelay = 1000;
+    ws.send(JSON.stringify({ type: "auth", token: key }));
   };
   ws.onmessage = (e) => {
     try {

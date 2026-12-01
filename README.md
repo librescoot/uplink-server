@@ -111,7 +111,9 @@ Persistent data lives under `./data` (SQLite `uplink.db`, plus `state.json` and
 ## Authentication
 
 Two ways to authenticate the web UI and REST API, both presented as
-`X-API-Key` (or `?api_key=` for the web WebSocket):
+`X-API-Key`. Browsers cannot set headers on a WebSocket, so `/ws/web` also
+accepts `{"type":"auth","token":"…"}` as the first frame, within 15 seconds.
+Credentials in the query string are not accepted.
 
 - **API key** — the shared `auth.api_key`.
 - **Username/password** — `POST /api/login` with `{username, password}` returns a
