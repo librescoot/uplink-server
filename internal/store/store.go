@@ -146,10 +146,10 @@ func (s *Store) QueryTelemetry(scooterID string, from, to time.Time, limit int) 
 	var out []TelemetryRow
 	for rows.Next() {
 		var (
-			tsMillis            int64
-			lat, lng, speed     sql.NullFloat64
-			state               sql.NullString
-			blob                string
+			tsMillis        int64
+			lat, lng, speed sql.NullFloat64
+			state           sql.NullString
+			blob            string
 		)
 		if err := rows.Scan(&tsMillis, &lat, &lng, &speed, &state, &blob); err != nil {
 			return nil, err

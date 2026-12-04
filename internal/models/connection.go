@@ -9,11 +9,14 @@ import (
 
 // Connection represents an active scooter connection
 type Connection struct {
-	mu            sync.RWMutex
-	Identifier    string
-	Name          string // Human-friendly name (optional)
-	Conn          *websocket.Conn
-	StatsConn     interface{ BytesRead() int64; BytesWritten() int64 } // Wire-level stats (optional)
+	mu         sync.RWMutex
+	Identifier string
+	Name       string // Human-friendly name (optional)
+	Conn       *websocket.Conn
+	StatsConn  interface {
+		BytesRead() int64
+		BytesWritten() int64
+	} // Wire-level stats (optional)
 	Authenticated bool
 	ConnectedAt   time.Time
 	LastSeen      time.Time

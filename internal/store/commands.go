@@ -175,10 +175,10 @@ type rowScanner interface {
 
 func scanCommand(sc rowScanner) (*CommandRecord, bool, error) {
 	var (
-		rec                       CommandRecord
-		params, result, errMsg    sql.NullString
-		enqueued                  int64
-		sentAt, ackedAt           sql.NullInt64
+		rec                    CommandRecord
+		params, result, errMsg sql.NullString
+		enqueued               int64
+		sentAt, ackedAt        sql.NullInt64
 	)
 	err := sc.Scan(&rec.RequestID, &rec.ScooterID, &rec.Command, &params, &rec.Status,
 		&result, &errMsg, &enqueued, &sentAt, &ackedAt)

@@ -19,8 +19,8 @@ type ServerConfig struct {
 	KeepaliveInterval string `yaml:"keepalive_interval"`
 	LPTimeout         string `yaml:"lp_timeout"`
 	MaxConnections    int    `yaml:"max_connections"`
-	MessageRateLimit  int    `yaml:"message_rate_limit"`  // max messages per second per connection (0 = unlimited)
-	IdleTimeout       string `yaml:"idle_timeout"`        // disconnect after no messages for this duration (0 = disabled)
+	MessageRateLimit  int    `yaml:"message_rate_limit"` // max messages per second per connection (0 = unlimited)
+	IdleTimeout       string `yaml:"idle_timeout"`       // disconnect after no messages for this duration (0 = disabled)
 }
 
 // ScooterConfig contains scooter-specific settings

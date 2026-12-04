@@ -13,7 +13,7 @@ func TestGetKeepaliveInterval(t *testing.T) {
 		{"5m", 5 * time.Minute},
 		{"30s", 30 * time.Second},
 		{"1h", time.Hour},
-		{"", 5 * time.Minute},     // default
+		{"", 5 * time.Minute},        // default
 		{"invalid", 5 * time.Minute}, // default on error
 	}
 

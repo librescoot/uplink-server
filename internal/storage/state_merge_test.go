@@ -8,8 +8,8 @@ func TestDeepMerge(t *testing.T) {
 		"vehicle":   map[string]any{"state": "stand-by"},
 	}
 	src := map[string]any{
-		"battery:0": map[string]any{"charge": "65"},           // update nested leaf
-		"gps":       map[string]any{"latitude": "52.5"},        // new nested map
+		"battery:0": map[string]any{"charge": "65"},     // update nested leaf
+		"gps":       map[string]any{"latitude": "52.5"}, // new nested map
 	}
 	deepMerge(dst, src)
 
